@@ -25,8 +25,8 @@ body {
 .topbar__inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 4px 16px;
-  min-height: 50px;
+  padding: 2px 14px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -62,6 +62,9 @@ body {
   justify-content: center;
   width: 44px;
   height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
   border-radius: 10px;
   border: 1px solid var(--ct-border, #E2E8F0);
   background: var(--ct-surface-2, #F8FAFC);
@@ -90,23 +93,23 @@ body {
 .container {
   max-width: 960px;
   margin: 0 auto;
-  padding: 10px 16px 48px;
+  padding: 6px 14px 48px;
 }
 .hero-compact {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .hero-compact h1 {
-  margin: 0 0 2px;
+  margin: 0 0 1px;
   font-family: var(--ct-font-display, Inter, sans-serif);
-  font-size: clamp(20px, 4.5vw, 26px);
-  line-height: 1.2;
+  font-size: clamp(19px, 4.5vw, 25px);
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 .hero-compact p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ct-fg-muted, #475569);
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 /* Seletor de modos (abas acessíveis) */
@@ -117,8 +120,8 @@ body {
   background: var(--ct-surface-2, #F8FAFC);
   border: 1px solid var(--ct-border, #E2E8F0);
   border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 10px;
+  padding: 3px;
+  margin-bottom: 8px;
 }
 .mode-tab {
   min-height: 44px;
@@ -163,20 +166,21 @@ input:focus-visible {
   background: var(--ct-surface, #FFFFFF);
   border: 1px solid var(--ct-border, #E2E8F0);
   border-radius: 14px;
-  padding: 16px;
+  padding: 12px 14px;
 }
 .field-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .field label {
-  font-size: 13.5px;
+  font-size: 13px;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--ct-fg, #0F172A);
 }
