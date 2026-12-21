@@ -3,6 +3,7 @@
 
   var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   var pctFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  var rateFmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 4, useGrouping: false });
 
   var DEMO_JC = { inicial: '1.000,00', aporte: '0,00', taxa: '1,00', meses: '12' };
   var DEMO_AV = { vista: '2.850,00', parcelas: '12', valorParcela: '250,00', taxa: '1,00' };
@@ -256,6 +257,65 @@
     calcAv();
     avVista.focus();
   });
+
+  // Micro-conversor opcional P2: taxa efetiva anual <-> mensal (sem persistir)
+  var convAnual = document.getElementById('conv-anual');
+  var convMensal = document.getElementById('conv-mensal');
+  var convApply = document.getElementById('conv-apply');
+  var convErr = document.getElementById('err-conv');
+  var convStatus = document.getElementById('conv-status');
+
+  if (convAnual && convMensal && convApply) {
+    var lastValidMonthly = (Math.pow(1.12, 1 / 12) - 1) * 100;
+
+    function clearConvStatus() {
+      if (convStatus) convStatus.textContent = '';
+    }
+
+    convAnual.addEventListener('input', function () {
+      clearConvStatus();
+      var iaPct = parsePtNumber(convAnual.value);
+      if (isNaN(iaPct) || iaPct < 0 || iaPct > 10000) {
+        lastValidMonthly = NaN;
+        setError(convAnual, convErr, 'Informe uma taxa efetiva anual entre 0% e 10.000%.');
+        convMensal.value = '';
+        return;
+      }
+      setError(convAnual, convErr, '');
+      setError(convMensal, convErr, '');
+      var imPct = (Math.pow(1 + iaPct / 100, 1 / 12) - 1) * 100;
+      lastValidMonthly = imPct;
+      convMensal.value = rateFmt.format(imPct);
+    });
+
+    convMensal.addEventListener('input', function () {
+      clearConvStatus();
+      var imPct = parsePtNumber(convMensal.value);
+      if (isNaN(imPct) || imPct < 0 || imPct > 100) {
+        lastValidMonthly = NaN;
+        setError(convMensal, convErr, 'Informe uma taxa efetiva mensal entre 0% e 100%.');
+        convAnual.value = '';
+        return;
+      }
+      setError(convAnual, convErr, '');
+      setError(convMensal, convErr, '');
+      lastValidMonthly = imPct;
+      var iaPct = (Math.pow(1 + imPct / 100, 12) - 1) * 100;
+      convAnual.value = rateFmt.format(iaPct);
+    });
+
+    convApply.addEventListener('click', function () {
+      if (isNaN(lastValidMonthly) || lastValidMonthly < 0 || lastValidMonthly > 100) {
+        setError(convMensal, convErr, 'Informe uma taxa válida (0% a 100% ao mês) antes de aplicar.');
+        return;
+      }
+      jcTaxa.value = rateFmt.format(lastValidMonthly);
+      calcJc();
+      if (convStatus) {
+        convStatus.textContent = 'Taxa de ' + jcTaxa.value + '% ao mês aplicada na simulação.';
+      }
+    });
+  }
 
   // Inicialização respeitando hash #comparador sem carregar dados pessoais
   if (window.location.hash === '#comparador') {

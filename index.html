@@ -79,6 +79,27 @@
             <label for="jc-taxa">Taxa efetiva ao mês (%)</label>
             <input id="jc-taxa" type="text" inputmode="decimal" autocomplete="off" value="1,00" aria-describedby="err-jc-taxa">
             <span id="err-jc-taxa" class="field-err" role="alert"></span>
+            <details id="rate-conv" class="rate-conv">
+              <summary class="rate-conv__summary">Converter taxa efetiva anual ↔ mensal</summary>
+              <div class="rate-conv__body">
+                <p class="rate-conv__note">Equivalência entre <strong>taxas efetivas</strong> (não nominal ÷ 12). Editar aqui não altera a simulação até você clicar em aplicar.</p>
+                <div class="rate-conv__grid">
+                  <div class="field">
+                    <label for="conv-anual">Taxa efetiva ao ano (%)</label>
+                    <input id="conv-anual" type="text" inputmode="decimal" autocomplete="off" value="12,00" aria-describedby="err-conv">
+                  </div>
+                  <div class="field">
+                    <label for="conv-mensal">Equivalente efetiva ao mês (%)</label>
+                    <input id="conv-mensal" type="text" inputmode="decimal" autocomplete="off" value="0,9489" aria-describedby="err-conv">
+                  </div>
+                </div>
+                <span id="err-conv" class="field-err" role="alert"></span>
+                <div class="rate-conv__actions">
+                  <button id="conv-apply" class="btn-secondary" type="button">Usar taxa mensal</button>
+                  <span id="conv-status" class="field-hint" aria-live="polite"></span>
+                </div>
+              </div>
+            </details>
           </div>
           <div class="field">
             <label for="jc-meses">Período (meses)</label>
@@ -199,6 +220,10 @@
         <a class="guide-card" href="/a-vista-ou-parcelado-como-comparar/">
           <strong>À vista ou parcelado: como comparar</strong>
           <span>Entenda o valor presente das parcelas e quais condições conferir.</span>
+        </a>
+        <a class="guide-card" href="/converter-taxa-de-juros-anual-para-mensal/">
+          <strong>Como converter taxa de juros anual para mensal</strong>
+          <span>Use (1 + ia)^(1/12) − 1 e compare taxas efetivas com a divisão por 12.</span>
         </a>
       </div>
     </section>
