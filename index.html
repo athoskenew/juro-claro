@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juro Claro — Calculadora de Juros Compostos e À Vista vs. Parcelado</title>
+  <meta name="description" content="Simule juros compostos com ou sem aportes mensais e compare preço à vista com parcelas fixas pelo valor presente, grátis e direto no navegador.">
+  <link rel="canonical" href="https://juros.191-252-92-53.sslip.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Juro Claro — Calculadora de Juros Compostos e À Vista vs. Parcelado">
+  <meta property="og:description" content="Simule juros compostos com ou sem aportes mensais e compare preço à vista com parcelas fixas pelo valor presente, com as hipóteses visíveis.">
+  <meta property="og:url" content="https://juros.191-252-92-53.sslip.io/">
+  <script>
+    (function () {
+      try {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Juro Claro",
+    "url": "https://juros.191-252-92-53.sslip.io/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "description": "Calculadora estática de juros compostos com ou sem aportes mensais e comparação à vista vs. parcelado por valor presente."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Juro Claro</span>
+      </a>
+      <div class="topbar__actions">
+        <a class="nav-link" href="#guias">Guias</a>
+        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-compact">
+      <h1>Juro Claro</h1>
+      <p>Simule juros compostos ou compare à vista vs. parcelado no próprio aparelho.</p>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Modos de cálculo">
+      <button id="tab-jc" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-jc">Juros compostos</button>
+      <button id="tab-av" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-av">À vista ou parcelado</button>
+    </div>
+
+    <!-- MODO A: Juros compostos -->
+    <section id="panel-jc" role="tabpanel" aria-labelledby="tab-jc" class="calc-grid">
+      <div class="card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="jc-inicial">Valor inicial (R$)</label>
+            <input id="jc-inicial" type="text" inputmode="decimal" autocomplete="off" value="1.000,00" aria-describedby="err-jc-inicial">
+            <span id="err-jc-inicial" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="jc-aporte">Aporte mensal (R$)</label>
+            <input id="jc-aporte" type="text" inputmode="decimal" autocomplete="off" value="0,00" aria-describedby="err-jc-aporte">
+            <span class="field-hint">Adicionado ao fim de cada mês.</span>
+            <span id="err-jc-aporte" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="jc-taxa">Taxa efetiva ao mês (%)</label>
+            <input id="jc-taxa" type="text" inputmode="decimal" autocomplete="off" value="1,00" aria-describedby="err-jc-taxa">
+            <span id="err-jc-taxa" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="jc-meses">Período (meses)</label>
+            <input id="jc-meses" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="err-jc-meses">
+            <span id="err-jc-meses" class="field-err" role="alert"></span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="jc-restore" class="btn-secondary" type="button">Restaurar exemplo</button>
+          <button id="jc-clear" class="btn-secondary" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <span id="jc-badge" class="result-badge">Exemplo ilustrativo — edite os valores</span>
+        <div class="result-primary-label">Montante final estimado</div>
+        <div id="jc-montante" class="result-primary-value">R$ 1.126,83</div>
+        <p id="jc-summary" class="result-summary">Projeção com taxa efetiva de 1% ao mês por 12 meses (aportes ao fim de cada mês).</p>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-box__label">Total colocado</div>
+            <div id="jc-colocado" class="kpi-box__val">R$ 1.000,00</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label">Rendimento estimado</div>
+            <div id="jc-rendimento" class="kpi-box__val">R$ 126,83</div>
+          </div>
+        </div>
+
+        <div class="hypotheses">
+          <strong>Hipóteses desta simulação:</strong>
+          <ul>
+            <li>Capital inicial aplicado no instante zero e aportes ao <strong>fim</strong> de cada mês.</li>
+            <li>Taxa efetiva mensal constante durante todo o período.</li>
+            <li>Não desconta automaticamente impostos, taxas ou inflação.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO B: À vista ou parcelado -->
+    <section id="panel-av" role="tabpanel" aria-labelledby="tab-av" class="calc-grid hidden">
+      <div class="card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="av-vista">Preço à vista (R$)</label>
+            <input id="av-vista" type="text" inputmode="decimal" autocomplete="off" value="2.850,00" aria-describedby="err-av-vista">
+            <span id="err-av-vista" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="av-parcelas">Número de parcelas</label>
+            <input id="av-parcelas" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="err-av-parcelas">
+            <span id="err-av-parcelas" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="av-valor-parcela">Valor de cada parcela (R$)</label>
+            <input id="av-valor-parcela" type="text" inputmode="decimal" autocomplete="off" value="250,00" aria-describedby="err-av-valor-parcela">
+            <span id="err-av-valor-parcela" class="field-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="av-taxa">Taxa líquida alternativa ao mês (%)</label>
+            <input id="av-taxa" type="text" inputmode="decimal" autocomplete="off" value="1,00" aria-describedby="err-av-taxa">
+            <span class="field-hint">Informe sua estimativa líquida após custos/impostos (ou 0% para nominal).</span>
+            <span id="err-av-taxa" class="field-err" role="alert"></span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="av-restore" class="btn-secondary" type="button">Restaurar exemplo</button>
+          <button id="av-clear" class="btn-secondary" type="button">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <span id="av-badge" class="result-badge">Exemplo ilustrativo — edite os valores</span>
+        <div class="result-primary-label">Diferença (VP das parcelas − à vista)</div>
+        <div id="av-diff" class="result-primary-value">−R$ 36,23</div>
+        <p id="av-summary" class="result-summary">Sob taxa líquida hipotética de 1% ao mês, o valor presente das parcelas é menor que o preço à vista em R$ 36,23.</p>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-box__label">Total nominal parcelado</div>
+            <div id="av-nominal" class="kpi-box__val">R$ 3.000,00</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label">Valor presente (VP)</div>
+            <div id="av-vp" class="kpi-box__val">R$ 2.813,77</div>
+          </div>
+        </div>
+
+        <div class="hypotheses">
+          <strong>Hipóteses do comparador:</strong>
+          <ul>
+            <li>Sem entrada e com parcelas iguais.</li>
+            <li>Primeira parcela vence em 1 mês e as demais mensalmente.</li>
+            <li>Taxa alternativa efetiva mensal constante e informada por você.</li>
+            <li>Não inclui tarifas, anuidade, cashback, inflação ou cláusulas do contrato.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer-box">
+      <strong>Aviso:</strong> Simulação matemática, não é recomendação financeira nem promessa de rendimento. Não considera automaticamente impostos, taxas, inflação, risco, mudança de taxa ou condições específicas de contrato. <strong>Privacidade:</strong> não pedimos nem salvamos os valores da simulação no aparelho ou em servidores; fechar ou atualizar a página limpa as entradas.
+    </div>
+
+    <section id="guias" aria-labelledby="guias-titulo">
+      <h2 id="guias-titulo" class="section-title">Guias práticos e fórmulas</h2>
+      <div class="guides-grid">
+        <a class="guide-card" href="/como-calcular-juros-compostos-com-exemplos/">
+          <strong>Como calcular juros compostos: fórmula e exemplos</strong>
+          <span>Entenda M = C × (1 + i)^n e veja a comparação de taxas em 12 meses.</span>
+        </a>
+        <a class="guide-card" href="/juros-compostos-com-aportes-mensais/">
+          <strong>Juros compostos com aportes mensais</strong>
+          <span>Veja como funciona a fórmula para depósitos ao fim de cada mês.</span>
+        </a>
+        <a class="guide-card" href="/a-vista-ou-parcelado-como-comparar/">
+          <strong>À vista ou parcelado: como comparar</strong>
+          <span>Entenda o valor presente das parcelas e quais condições conferir.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span>Juro Claro — Simulação 100% no navegador</span>
+      <nav class="footer__links" aria-label="Outros utilitários">
+        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
+        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
+        <a href="https://energia.191-252-92-53.sslip.io/">Energia</a>
+        <a href="https://curriculo.191-252-92-53.sslip.io/">Currículo ATS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
