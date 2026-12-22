@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="juros">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Como converter taxa de juros anual para mensal (e vice-versa) | Juro Claro</title>
   <meta name="description" content="Converta taxa efetiva anual em mensal (e vice-versa) com a fórmula correta. Compare exemplos de 6% a 15% ao ano com a divisão por 12.">
-  <link rel="canonical" href="https://juros.191-252-92-53.sslip.io/converter-taxa-de-juros-anual-para-mensal/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Como converter taxa de juros anual para mensal (e vice-versa) | Juro Claro">
   <meta property="og:description" content="Converta taxa efetiva anual em mensal (e vice-versa) com a fórmula correta. Compare exemplos de 6% a 15% ao ano com a divisão por 12.">
   <meta property="og:url" content="https://juros.191-252-92-53.sslip.io/converter-taxa-de-juros-anual-para-mensal/">
-  <script>
-    (function () {
-      try {
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://juros.191-252-92-53.sslip.io/converter-taxa-de-juros-anual-para-mensal/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,153 +68,116 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="/">
-        <span class="brand__dot" aria-hidden="true"></span>
-        <span>Juro Claro</span>
-      </a>
-      <div class="topbar__actions">
-        <a class="btn-primary" href="/#jc-taxa">Abrir calculadora</a>
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M5 20v-4M12 20V11M19 20V4"/></svg></span><span>Juro Claro</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Juro Claro</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>Como converter taxa de juros anual para mensal (e vice-versa)</h1>
+<section class="lead">
+<p>Para converter uma <strong>taxa efetiva anual</strong> em taxa efetiva mensal equivalente, não basta dividir por 12: use <code>im = (1 + ia)^(1/12) − 1</code>. No sentido contrário, converta a taxa efetiva mensal em anual por <code>ia = (1 + im)^12 − 1</code>.</p>
+<p>Assim, 12% efetivos ao ano equivalem a aproximadamente <strong>0,948879% ao mês</strong>; dividir 12% por 12 daria 1% ao mês, cuja equivalência efetiva é <strong>12,682503% ao ano</strong>.</p>
+</section>
+<h2 id="formulas-de-conversao">Fórmulas de conversão</h2>
+<p>As duas fórmulas pressupõem capitalização composta, períodos regulares de 12 meses e taxas efetivas — isto é, o efeito acumulado da capitalização já está incorporado na taxa de cada período. Escreva as porcentagens em forma decimal antes de calcular:</p>
+<ul>
+<li><code>ia</code> = taxa efetiva anual em decimal (por exemplo, 12% = 0,12).</li>
+<li><code>im</code> = taxa efetiva mensal em decimal (por exemplo, 1% = 0,01).</li>
+</ul>
+<div class="formula">De anual efetiva para mensal efetiva: im = (1 + ia)^(1/12) − 1<br/>De mensal efetiva para anual efetiva: ia = (1 + im)^12 − 1</div>
+<p>Depois de obter o resultado decimal, multiplique por 100 para expressá-lo como porcentagem. A raiz décima segunda distribui ao longo dos 12 meses o crescimento acumulado da taxa anual; a potência 12 recompõe esse crescimento. Por isso, a taxa mensal equivalente não é, em geral, simplesmente um doze avos da taxa efetiva anual.</p>
+<h3>Exemplo: de 12% ao ano para a taxa mensal</h3>
+<p>Converta 12% para decimal: <code>ia = 0,12</code>. Substituindo na fórmula:</p>
+<div class="formula">im = (1 + 0,12)^(1/12) − 1<br/>im ≈ 0,00948879 = 0,948879% ao mês</div>
+<p>Se, em vez disso, dividir 12% por 12, o resultado é 1% ao mês. Capitalizada por 12 meses, essa taxa produz <code>(1 + 0,01)^12 − 1 ≈ 0,126825</code>, ou <strong>12,682503% efetivos ao ano</strong> — acima dos 12% anuais de partida. A diferença ocorre porque dividir preserva uma taxa nominal anual com capitalização mensal, não a equivalência entre taxas efetivas.</p>
+<h2 id="tabela-conversao-efetiva-e-divisao-simples-por-12">Tabela: conversão efetiva e divisão simples por 12</h2>
+<p>A tabela compara a taxa mensal efetiva equivalente com o quociente anual ÷ 12. “Excesso mensal ao dividir” é a divisão simples menos a conversão efetiva; “Anual recomposta” aplica a fórmula inversa ao resultado da divisão. Valores arredondados a seis casas decimais; os cálculos usam precisão completa antes do arredondamento.</p>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Taxa efetiva anual</th>
+<th>Mensal efetiva equivalente</th>
+<th>Anual ÷ 12</th>
+<th>Excesso mensal ao dividir</th>
+<th>Anual recomposta de (anual ÷ 12)</th>
+<th>Excesso sobre a taxa original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6%</td>
+<td>0,486755%</td>
+<td>0,500000%</td>
+<td>0,013245 p.p.</td>
+<td>6,167781%</td>
+<td>0,167781 p.p.</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>0,797414%</td>
+<td>0,833333%</td>
+<td>0,035919 p.p.</td>
+<td>10,471307%</td>
+<td>0,471307 p.p.</td>
+</tr>
+<tr>
+<td>12%</td>
+<td>0,948879%</td>
+<td>1,000000%</td>
+<td>0,051121 p.p.</td>
+<td>12,682503%</td>
+<td>0,682503 p.p.</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>1,171492%</td>
+<td>1,250000%</td>
+<td>0,078508 p.p.</td>
+<td>16,075452%</td>
+<td>1,075452 p.p.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">“p.p.” significa ponto percentual: por exemplo, 0,051121 p.p. é a diferença entre 1,000000% e 0,948879% ao mês, não uma variação de 0,051121% sobre a taxa. Os exemplos são equivalências matemáticas, não taxas de produtos financeiros nem previsões de rendimento.</p>
+<h2 id="quando-dividir-a-taxa-anual-por-12-pode-fazer-sentido">Quando dividir a taxa anual por 12 pode fazer sentido?</h2>
+<p>A divisão pode ser apropriada quando o contrato informa uma <strong>taxa nominal anual</strong> e define expressamente a taxa periódica mensal como nominal ÷ 12, com capitalização mensal. Nesse caso, essa convenção contratual gera uma taxa efetiva anual diferente: por exemplo, 12% nominal ao ano, convertido em 1% ao mês e capitalizado mensalmente, corresponde a 12,682503% efetivos ao ano.</p>
+<p>Confira como a taxa é identificada no contrato ou na fonte: efetiva anual, nominal anual, mensal, taxa equivalente ou outra convenção. Não compare taxas de prazos diferentes sem convertê-las para uma base comum e não trate o cálculo como medida de custo total de crédito. Tarifas, impostos, datas de cobrança e condições contratuais podem alterar o custo real.</p>
+<h2 id="converter-de-mensal-para-anual-exemplo-de-1-ao-mes">Converter de mensal para anual: exemplo de 1% ao mês</h2>
+<p>Para uma taxa mensal efetiva de 1%, use <code>im = 0,01</code>:</p>
+<div class="formula">ia = (1 + 0,01)^12 − 1<br/>ia ≈ 0,126825 = 12,682503% ao ano</div>
+<p>A soma simples de 1% por 12 meses seria 12%, mas não incorpora a capitalização composta. A taxa anual efetiva de 12,682503% representa o crescimento acumulado de 1% ao mês durante 12 períodos, sob a hipótese de taxa constante.</p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
 
-  <main class="article-wrap">
-    <span class="eyebrow">Guia de matemática financeira</span>
-    <h1>Como converter taxa de juros anual para mensal (e vice-versa)</h1>
 
-    <section class="lead-card">
-      <p>Para converter uma <strong>taxa efetiva anual</strong> em taxa efetiva mensal equivalente, não basta dividir por 12: use <code>im = (1 + ia)^(1/12) − 1</code>. No sentido contrário, converta a taxa efetiva mensal em anual por <code>ia = (1 + im)^12 − 1</code>.</p>
-      <p>Assim, 12% efetivos ao ano equivalem a aproximadamente <strong>0,948879% ao mês</strong>; dividir 12% por 12 daria 1% ao mês, cuja equivalência efetiva é <strong>12,682503% ao ano</strong>.</p>
-    </section>
+<h3>Como converter uma taxa efetiva anual em mensal?</h3>
+<p>Use <code>im = (1 + ia)^(1/12) − 1</code>, informando a taxa anual em decimal. Por exemplo, 12% vira <code>0,12</code>; o resultado é aproximadamente <code>0,00948879</code>, ou 0,948879% ao mês.</p>
 
-    <h2>Fórmulas de conversão</h2>
-    <p>As duas fórmulas pressupõem capitalização composta, períodos regulares de 12 meses e taxas efetivas — isto é, o efeito acumulado da capitalização já está incorporado na taxa de cada período. Escreva as porcentagens em forma decimal antes de calcular:</p>
-    <ul>
-      <li><code>ia</code> = taxa efetiva anual em decimal (por exemplo, 12% = 0,12).</li>
-      <li><code>im</code> = taxa efetiva mensal em decimal (por exemplo, 1% = 0,01).</li>
-    </ul>
 
-    <div class="formula-box">De anual efetiva para mensal efetiva: im = (1 + ia)^(1/12) − 1<br>De mensal efetiva para anual efetiva: ia = (1 + im)^12 − 1</div>
+<h3>Como transformar uma taxa efetiva mensal em anual?</h3>
+<p>Use <code>ia = (1 + im)^12 − 1</code>. Com 1% ao mês, <code>im = 0,01</code>, a equivalência é aproximadamente 12,682503% efetivos ao ano.</p>
 
-    <p>Depois de obter o resultado decimal, multiplique por 100 para expressá-lo como porcentagem. A raiz décima segunda distribui ao longo dos 12 meses o crescimento acumulado da taxa anual; a potência 12 recompõe esse crescimento. Por isso, a taxa mensal equivalente não é, em geral, simplesmente um doze avos da taxa efetiva anual.</p>
 
-    <h3>Exemplo: de 12% ao ano para a taxa mensal</h3>
-    <p>Converta 12% para decimal: <code>ia = 0,12</code>. Substituindo na fórmula:</p>
-    <div class="formula-box">im = (1 + 0,12)^(1/12) − 1<br>im ≈ 0,00948879 = 0,948879% ao mês</div>
-    <p>Se, em vez disso, dividir 12% por 12, o resultado é 1% ao mês. Capitalizada por 12 meses, essa taxa produz <code>(1 + 0,01)^12 − 1 ≈ 0,126825</code>, ou <strong>12,682503% efetivos ao ano</strong> — acima dos 12% anuais de partida. A diferença ocorre porque dividir preserva uma taxa nominal anual com capitalização mensal, não a equivalência entre taxas efetivas.</p>
+<h3>Posso dividir qualquer taxa anual por 12?</h3>
+<p>Não. Para converter taxas efetivas equivalentes, use a raiz décima segunda ou a potência 12. A divisão por 12 pode ser a convenção para uma taxa nominal anual com capitalização mensal, se assim estiver definida; nesse caso, a taxa efetiva anual resultante será diferente. Confira a nomenclatura e as regras da taxa informada.</p>
 
-    <h2>Tabela: conversão efetiva e divisão simples por 12</h2>
-    <p>A tabela compara a taxa mensal efetiva equivalente com o quociente anual ÷ 12. “Excesso mensal ao dividir” é a divisão simples menos a conversão efetiva; “Anual recomposta” aplica a fórmula inversa ao resultado da divisão. Valores arredondados a seis casas decimais; os cálculos usam precisão completa antes do arredondamento.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Taxa efetiva anual</th>
-            <th>Mensal efetiva equivalente</th>
-            <th>Anual ÷ 12</th>
-            <th>Excesso mensal ao dividir</th>
-            <th>Anual recomposta de (anual ÷ 12)</th>
-            <th>Excesso sobre a taxa original</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>6%</td>
-            <td>0,486755%</td>
-            <td>0,500000%</td>
-            <td>0,013245 p.p.</td>
-            <td>6,167781%</td>
-            <td>0,167781 p.p.</td>
-          </tr>
-          <tr>
-            <td>10%</td>
-            <td>0,797414%</td>
-            <td>0,833333%</td>
-            <td>0,035919 p.p.</td>
-            <td>10,471307%</td>
-            <td>0,471307 p.p.</td>
-          </tr>
-          <tr>
-            <td>12%</td>
-            <td>0,948879%</td>
-            <td>1,000000%</td>
-            <td>0,051121 p.p.</td>
-            <td>12,682503%</td>
-            <td>0,682503 p.p.</td>
-          </tr>
-          <tr>
-            <td>15%</td>
-            <td>1,171492%</td>
-            <td>1,250000%</td>
-            <td>0,078508 p.p.</td>
-            <td>16,075452%</td>
-            <td>1,075452 p.p.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="field-hint">“p.p.” significa ponto percentual: por exemplo, 0,051121 p.p. é a diferença entre 1,000000% e 0,948879% ao mês, não uma variação de 0,051121% sobre a taxa. Os exemplos são equivalências matemáticas, não taxas de produtos financeiros nem previsões de rendimento.</p>
 
-    <h2>Quando dividir a taxa anual por 12 pode fazer sentido?</h2>
-    <p>A divisão pode ser apropriada quando o contrato informa uma <strong>taxa nominal anual</strong> e define expressamente a taxa periódica mensal como nominal ÷ 12, com capitalização mensal. Nesse caso, essa convenção contratual gera uma taxa efetiva anual diferente: por exemplo, 12% nominal ao ano, convertido em 1% ao mês e capitalizado mensalmente, corresponde a 12,682503% efetivos ao ano.</p>
-    <p>Confira como a taxa é identificada no contrato ou na fonte: efetiva anual, nominal anual, mensal, taxa equivalente ou outra convenção. Não compare taxas de prazos diferentes sem convertê-las para uma base comum e não trate o cálculo como medida de custo total de crédito. Tarifas, impostos, datas de cobrança e condições contratuais podem alterar o custo real.</p>
-
-    <h2>Converter de mensal para anual: exemplo de 1% ao mês</h2>
-    <p>Para uma taxa mensal efetiva de 1%, use <code>im = 0,01</code>:</p>
-    <div class="formula-box">ia = (1 + 0,01)^12 − 1<br>ia ≈ 0,126825 = 12,682503% ao ano</div>
-    <p>A soma simples de 1% por 12 meses seria 12%, mas não incorpora a capitalização composta. A taxa anual efetiva de 12,682503% representa o crescimento acumulado de 1% ao mês durante 12 períodos, sob a hipótese de taxa constante.</p>
-
-    <h2>Perguntas frequentes</h2>
-    <div class="faq-list">
-      <article class="faq-item">
-        <h3>1. Como converter uma taxa efetiva anual em mensal?</h3>
-        <p>Use <code>im = (1 + ia)^(1/12) − 1</code>, informando a taxa anual em decimal. Por exemplo, 12% vira <code>0,12</code>; o resultado é aproximadamente <code>0,00948879</code>, ou 0,948879% ao mês.</p>
-      </article>
-      <article class="faq-item">
-        <h3>2. Como transformar uma taxa efetiva mensal em anual?</h3>
-        <p>Use <code>ia = (1 + im)^12 − 1</code>. Com 1% ao mês, <code>im = 0,01</code>, a equivalência é aproximadamente 12,682503% efetivos ao ano.</p>
-      </article>
-      <article class="faq-item">
-        <h3>3. Posso dividir qualquer taxa anual por 12?</h3>
-        <p>Não. Para converter taxas efetivas equivalentes, use a raiz décima segunda ou a potência 12. A divisão por 12 pode ser a convenção para uma taxa nominal anual com capitalização mensal, se assim estiver definida; nesse caso, a taxa efetiva anual resultante será diferente. Confira a nomenclatura e as regras da taxa informada.</p>
-      </article>
-    </div>
-
-    <section class="cta-box">
-      <h2>Calcule juros compostos com uma taxa mensal</h2>
-      <p>Use o Juro Claro para simular juros compostos: o campo da calculadora pede uma taxa <strong>efetiva ao mês</strong> — e agora conta com um conversor opcional anual ↔ mensal logo abaixo do campo. A simulação não é recomendação financeira nem promessa de rendimento.</p>
-      <a class="btn-primary" href="/#jc-taxa">Simular juros compostos no Juro Claro</a>
-      <div class="related-links">
-        <a class="btn-secondary" href="/como-calcular-juros-compostos-com-exemplos/">Como calcular juros compostos →</a>
-        <a class="btn-secondary" href="/juros-compostos-com-aportes-mensais/">Juros compostos com aportes mensais →</a>
-        <a class="btn-secondary" href="/a-vista-ou-parcelado-como-comparar/">À vista ou parcelado →</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
-        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="footer__inner">
-      <span>Juro Claro — Simulação matemática no navegador</span>
-      <nav class="footer__links" aria-label="Navegação">
-        <a href="/">Calculadora</a>
-        <a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a>
-        <a href="/juros-compostos-com-aportes-mensais/">Aportes mensais</a>
-        <a href="/a-vista-ou-parcelado-como-comparar/">À vista vs. parcelado</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js"></script>
+<section class="cta">
+<h2 id="calcule-juros-compostos-com-uma-taxa-mensal">Calcule juros compostos com uma taxa mensal</h2>
+<p>Use o Juro Claro para simular juros compostos: o campo da calculadora pede uma taxa <strong>efetiva ao mês</strong> — e agora conta com um conversor opcional anual ↔ mensal logo abaixo do campo. A simulação não é recomendação financeira nem promessa de rendimento.</p>
+<div class="go"><ct-button href="/#jc-taxa" icon-end="arrow-right" raised="">Simular juros compostos no Juro Claro</ct-button></div>
+<div class="links">
+<a href="/como-calcular-juros-compostos-com-exemplos/">Como calcular juros compostos</a>
+<a href="/juros-compostos-com-aportes-mensais/">Juros compostos com aportes mensais</a>
+<a href="/a-vista-ou-parcelado-como-comparar/">À vista ou parcelado</a>
+</div>
+</section>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#formulas-de-conversao">Fórmulas de conversão</a></li><li><a href="#tabela-conversao-efetiva-e-divisao-simples-por-12">Tabela: conversão efetiva e divisão simples por 12</a></li><li><a href="#quando-dividir-a-taxa-anual-por-12-pode-fazer-sentido">Quando dividir a taxa anual por 12 pode fazer sentido?</a></li><li><a href="#converter-de-mensal-para-anual-exemplo-de-1-ao-mes">Converter de mensal para anual: exemplo de 1% ao mês</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://porcento.191-252-92-53.sslip.io/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a href="https://recibo.191-252-92-53.sslip.io/"><span class="mark" data-kit="recibo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 3v18l2.500-1.800L10 21l2-1.800L14 21l2.500-1.800L19 21V3zM9 8h6M9 12.500h6"/></svg></span>Recibo Claro</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Juro Claro — Simulação matemática no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a><a href="/juros-compostos-com-aportes-mensais/">Aportes mensais</a><a href="/a-vista-ou-parcelado-como-comparar/">À vista vs. parcelado</a></nav></div></div></footer>
 </body>
 </html>

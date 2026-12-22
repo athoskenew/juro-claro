@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="juros">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>À vista ou parcelado: como comparar o custo de cada opção — Juro Claro</title>
   <meta name="description" content="Compare preço à vista e parcelas fixas pelo valor presente. Veja a fórmula, um exemplo em reais e quais taxas e condições precisam ser consideradas.">
   <link rel="canonical" href="https://juros.191-252-92-53.sslip.io/a-vista-ou-parcelado-como-comparar/">
-  <script>
-    (function () {
-      try {
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,116 +63,85 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="/">
-        <span class="brand__dot" aria-hidden="true"></span>
-        <span>Juro Claro</span>
-      </a>
-      <div class="topbar__actions">
-        <a class="btn-primary" href="/#comparador">Abrir comparador</a>
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M5 20v-4M12 20V11M19 20V4"/></svg></span><span>Juro Claro</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Juro Claro</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>À vista ou parcelado: como comparar o custo de cada opção</h1>
+<section class="lead">
+<p>Somar as parcelas mostra o total nominal, mas não considera quando cada pagamento sai do bolso. Uma comparação pelo valor presente desconta cada parcela pela rentabilidade líquida mensal alternativa que a pessoa informa. O resultado depende dessa hipótese e das condições reais do contrato; não existe uma resposta universal para toda compra.</p>
+</section>
+<p>Considere um preço à vista de <strong>R$ 2.850,00</strong> ou <strong>12 parcelas de R$ 250,00</strong>, totalizando nominalmente R$ 3.000,00. Supondo primeira parcela em um mês e taxa alternativa constante, o valor presente da sequência é:</p>
+<div class="formula">VP = V × [1 − (1 + r)^(-N)] ÷ r, para r &gt; 0<br/>VP = V × N, para r = 0<br/>Diferença = VP − preço à vista</div>
+<p><code>V</code> é o valor de cada parcela, <code>N</code> é a quantidade e <code>r</code> é a taxa líquida mensal em decimal. Diferença negativa indica menor valor presente das parcelas sob a hipótese digitada; positiva indica menor custo presente à vista. Isso não elimina a necessidade de conferir juros, tarifas, entrada, preço real e regras de pagamento.</p>
+<h2 id="exemplo-r-2-850-a-vista-ou-12-r-250">Exemplo: R$ 2.850 à vista ou 12 × R$ 250</h2>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Taxa líquida hipotética ao mês</th>
+<th>Total nominal das parcelas</th>
+<th>VP aproximado das 12 parcelas</th>
+<th>Diferença (VP − R$ 2.850)</th>
+<th>Leitura matemática sob a hipótese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,0%</td>
+<td>R$ 3.000,00</td>
+<td>R$ 3.000,00</td>
+<td>+R$ 150,00</td>
+<td>À vista tem menor custo presente.</td>
+</tr>
+<tr>
+<td>0,5%</td>
+<td>R$ 3.000,00</td>
+<td>R$ 2.904,73</td>
+<td>+R$ 54,73</td>
+<td>À vista ainda tem menor custo presente.</td>
+</tr>
+<tr>
+<td>1,0%</td>
+<td>R$ 3.000,00</td>
+<td>R$ 2.813,77</td>
+<td>−R$ 36,23</td>
+<td>Parcelas têm menor VP sob esta taxa hipotética.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">A taxa de 1% ao mês é um exemplo matemático, não indicação de investimento nem garantia de que a pessoa conseguirá esse retorno líquido. O cálculo pressupõe parcelas iguais, sem entrada, primeiro vencimento em 30 dias e taxa constante. Uma taxa real diferente muda o resultado.</p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
 
-  <main class="article-wrap">
-    <span class="eyebrow">Guia de valor presente</span>
-    <h1>À vista ou parcelado: como comparar o custo de cada opção</h1>
 
-    <section class="lead-card">
-      <p>Somar as parcelas mostra o total nominal, mas não considera quando cada pagamento sai do bolso. Uma comparação pelo valor presente desconta cada parcela pela rentabilidade líquida mensal alternativa que a pessoa informa. O resultado depende dessa hipótese e das condições reais do contrato; não existe uma resposta universal para toda compra.</p>
-    </section>
+<h3>Parcelar sem juros é sempre melhor do que pagar à vista?</h3>
+<p>Não necessariamente. Compare o total cobrado, eventual desconto à vista, tarifas e a possibilidade real de manter o dinheiro disponível. O resultado pelo valor presente também depende da taxa líquida alternativa e do vencimento das parcelas; confirme as condições da oferta.</p>
 
-    <p>Considere um preço à vista de <strong>R$ 2.850,00</strong> ou <strong>12 parcelas de R$ 250,00</strong>, totalizando nominalmente R$ 3.000,00. Supondo primeira parcela em um mês e taxa alternativa constante, o valor presente da sequência é:</p>
-    <div class="formula-box">VP = V × [1 − (1 + r)^(-N)] ÷ r, para r &gt; 0<br>VP = V × N, para r = 0<br>Diferença = VP − preço à vista</div>
-    <p><code>V</code> é o valor de cada parcela, <code>N</code> é a quantidade e <code>r</code> é a taxa líquida mensal em decimal. Diferença negativa indica menor valor presente das parcelas sob a hipótese digitada; positiva indica menor custo presente à vista. Isso não elimina a necessidade de conferir juros, tarifas, entrada, preço real e regras de pagamento.</p>
 
-    <h2>Exemplo: R$ 2.850 à vista ou 12 × R$ 250</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Taxa líquida hipotética ao mês</th>
-            <th>Total nominal das parcelas</th>
-            <th>VP aproximado das 12 parcelas</th>
-            <th>Diferença (VP − R$ 2.850)</th>
-            <th>Leitura matemática sob a hipótese</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0,0%</td>
-            <td>R$ 3.000,00</td>
-            <td>R$ 3.000,00</td>
-            <td>+R$ 150,00</td>
-            <td>À vista tem menor custo presente.</td>
-          </tr>
-          <tr>
-            <td>0,5%</td>
-            <td>R$ 3.000,00</td>
-            <td>R$ 2.904,73</td>
-            <td>+R$ 54,73</td>
-            <td>À vista ainda tem menor custo presente.</td>
-          </tr>
-          <tr>
-            <td>1,0%</td>
-            <td>R$ 3.000,00</td>
-            <td>R$ 2.813,77</td>
-            <td>−R$ 36,23</td>
-            <td>Parcelas têm menor VP sob esta taxa hipotética.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="field-hint">A taxa de 1% ao mês é um exemplo matemático, não indicação de investimento nem garantia de que a pessoa conseguirá esse retorno líquido. O cálculo pressupõe parcelas iguais, sem entrada, primeiro vencimento em 30 dias e taxa constante. Uma taxa real diferente muda o resultado.</p>
+<h3>Qual taxa devo informar no comparador?</h3>
+<p>Use apenas uma taxa efetiva mensal líquida que represente a alternativa que você realmente considera, já descontados os custos e impostos aplicáveis. Se não tiver uma estimativa confiável, use 0% para ver o total nominal sem atribuir rendimento hipotético. A ferramenta não recomenda onde investir.</p>
 
-    <h2>Perguntas frequentes</h2>
-    <div class="faq-list">
-      <article class="faq-item">
-        <h3>1. Parcelar sem juros é sempre melhor do que pagar à vista?</h3>
-        <p>Não necessariamente. Compare o total cobrado, eventual desconto à vista, tarifas e a possibilidade real de manter o dinheiro disponível. O resultado pelo valor presente também depende da taxa líquida alternativa e do vencimento das parcelas; confirme as condições da oferta.</p>
-      </article>
-      <article class="faq-item">
-        <h3>2. Qual taxa devo informar no comparador?</h3>
-        <p>Use apenas uma taxa efetiva mensal líquida que represente a alternativa que você realmente considera, já descontados os custos e impostos aplicáveis. Se não tiver uma estimativa confiável, use 0% para ver o total nominal sem atribuir rendimento hipotético. A ferramenta não recomenda onde investir.</p>
-      </article>
-      <article class="faq-item">
-        <h3>3. O valor presente é o mesmo que o total pago?</h3>
-        <p>Não. O total nominal soma os valores sem ajustar o tempo. O valor presente traz cada parcela futura para uma base de comparação atual usando a taxa informada. Por isso o comparador mostra os dois números e as hipóteses, em vez de esconder a diferença em um único rótulo.</p>
-      </article>
-    </div>
 
-    <section class="cta-box">
-      <h2>Comparar à vista e parcelado</h2>
-      <p>Abre o modo de comparação com valores demonstrativos editáveis. Confira e substitua os quatro campos; nenhum preço ou taxa do guia é enviado no link.</p>
-      <a class="btn-primary" href="/#comparador">Comparar à vista e parcelado</a>
-      <div class="related-links">
-        <a class="btn-secondary" href="/como-calcular-juros-compostos-com-exemplos/">Como calcular juros compostos →</a>
-        <a class="btn-secondary" href="/juros-compostos-com-aportes-mensais/">Juros compostos com aportes mensais →</a>
-      </div>
-    </section>
-  </main>
+<h3>O valor presente é o mesmo que o total pago?</h3>
+<p>Não. O total nominal soma os valores sem ajustar o tempo. O valor presente traz cada parcela futura para uma base de comparação atual usando a taxa informada. Por isso o comparador mostra os dois números e as hipóteses, em vez de esconder a diferença em um único rótulo.</p>
 
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
-        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="footer__inner">
-      <span>Juro Claro — Simulação matemática no navegador</span>
-      <nav class="footer__links" aria-label="Navegação">
-        <a href="/">Calculadora</a>
-        <a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a>
-        <a href="/juros-compostos-com-aportes-mensais/">Aportes mensais</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js"></script>
+
+<section class="cta">
+<h2 id="comparar-a-vista-e-parcelado">Comparar à vista e parcelado</h2>
+<p>Abre o modo de comparação com valores demonstrativos editáveis. Confira e substitua os quatro campos; nenhum preço ou taxa do guia é enviado no link.</p>
+<div class="go"><ct-button href="/#comparador" icon-end="arrow-right" raised="">Comparar à vista e parcelado</ct-button></div>
+<div class="links">
+<a href="/como-calcular-juros-compostos-com-exemplos/">Como calcular juros compostos</a>
+<a href="/juros-compostos-com-aportes-mensais/">Juros compostos com aportes mensais</a>
+</div>
+</section>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#exemplo-r-2-850-a-vista-ou-12-r-250">Exemplo: R$ 2.850 à vista ou 12 × R$ 250</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://porcento.191-252-92-53.sslip.io/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a href="https://recibo.191-252-92-53.sslip.io/"><span class="mark" data-kit="recibo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 3v18l2.500-1.800L10 21l2-1.800L14 21l2.500-1.800L19 21V3zM9 8h6M9 12.500h6"/></svg></span>Recibo Claro</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Juro Claro — Simulação matemática no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a><a href="/juros-compostos-com-aportes-mensais/">Aportes mensais</a></nav></div></div></footer>
 </body>
 </html>

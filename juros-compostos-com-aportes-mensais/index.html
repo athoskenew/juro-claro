@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="juros">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Juros compostos com aportes mensais: fórmula e exemplos — Juro Claro</title>
   <meta name="description" content="Veja como calcular juros compostos com depósitos mensais, conheça a fórmula para aportes no fim do mês e simule prazo, taxa e valores.">
   <link rel="canonical" href="https://juros.191-252-92-53.sslip.io/juros-compostos-com-aportes-mensais/">
-  <script>
-    (function () {
-      try {
-        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-ct-theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,120 +63,89 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="/">
-        <span class="brand__dot" aria-hidden="true"></span>
-        <span>Juro Claro</span>
-      </a>
-      <div class="topbar__actions">
-        <a class="btn-primary" href="/">Abrir calculadora</a>
-        <button id="theme-toggle" class="btn-icon" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">◐</button>
-      </div>
-    </div>
-  </header>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" d="M5 20v-4M12 20V11M19 20V4"/></svg></span><span>Juro Claro</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Juro Claro</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>Juros compostos com aportes mensais: como calcular</h1>
+<section class="lead">
+<p>Quando você começa com um saldo e acrescenta um valor todos os meses, cada depósito rende por um prazo diferente. Considerando que os aportes são feitos <strong>no fim de cada mês</strong>, o montante é a soma do crescimento do capital inicial com o valor futuro dos depósitos.</p>
+</section>
+<div class="formula">M = C × (1 + i)^n + A × [((1 + i)^n − 1) ÷ i], para i &gt; 0</div>
+<p><code>C</code> é o valor inicial, <code>A</code> é o aporte mensal, <code>i</code> é a taxa efetiva mensal em decimal e <code>n</code> é o total de meses. Com taxa zero, o montante é simplesmente <code>C + A × n</code>. Se os depósitos forem feitos no começo de cada mês, a parcela de aportes rende um mês a mais; esta calculadora adota aportes no fim do mês.</p>
+<h2 id="exemplo-r-1-000-iniciais-e-r-200-por-mes">Exemplo: R$ 1.000 iniciais e R$ 200 por mês</h2>
+<p>Considere taxa apenas ilustrativa de 1% efetivo ao mês, depósitos ao fim do mês e nenhuma retirada. O total colocado é o valor inicial mais todos os depósitos; o rendimento é a diferença entre montante e total colocado.</p>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Prazo</th>
+<th>Valor inicial</th>
+<th>Aportes (R$ 200/mês)</th>
+<th>Total colocado</th>
+<th>Montante aproximado</th>
+<th>Rendimento aproximado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 meses</td>
+<td>R$ 1.000,00</td>
+<td>R$ 1.200,00</td>
+<td>R$ 2.200,00</td>
+<td>R$ 2.291,92</td>
+<td>R$ 91,92</td>
+</tr>
+<tr>
+<td>12 meses</td>
+<td>R$ 1.000,00</td>
+<td>R$ 2.400,00</td>
+<td>R$ 3.400,00</td>
+<td>R$ 3.663,33</td>
+<td>R$ 263,33</td>
+</tr>
+<tr>
+<td>24 meses</td>
+<td>R$ 1.000,00</td>
+<td>R$ 4.800,00</td>
+<td>R$ 5.800,00</td>
+<td>R$ 6.664,43</td>
+<td>R$ 864,43</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">A tabela mantém a mesma taxa hipotética para isolar o efeito do prazo. Resultados reais podem diferir por taxas variáveis, impostos, custos, inflação e condições do produto financeiro; não há promessa de rendimento.</p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
 
-  <main class="article-wrap">
-    <span class="eyebrow">Guia de aportes regulares</span>
-    <h1>Juros compostos com aportes mensais: como calcular</h1>
 
-    <section class="lead-card">
-      <p>Quando você começa com um saldo e acrescenta um valor todos os meses, cada depósito rende por um prazo diferente. Considerando que os aportes são feitos <strong>no fim de cada mês</strong>, o montante é a soma do crescimento do capital inicial com o valor futuro dos depósitos.</p>
-    </section>
+<h3>Os aportes mensais contam como parte dos juros?</h3>
+<p>Não. A calculadora separa o total colocado (<code>valor inicial + aporte × meses</code>) do rendimento estimado (<code>montante − total colocado</code>). Essa separação ajuda a não confundir dinheiro depositado com juros acumulados.</p>
 
-    <div class="formula-box">M = C × (1 + i)^n + A × [((1 + i)^n − 1) ÷ i], para i &gt; 0</div>
-    <p><code>C</code> é o valor inicial, <code>A</code> é o aporte mensal, <code>i</code> é a taxa efetiva mensal em decimal e <code>n</code> é o total de meses. Com taxa zero, o montante é simplesmente <code>C + A × n</code>. Se os depósitos forem feitos no começo de cada mês, a parcela de aportes rende um mês a mais; esta calculadora adota aportes no fim do mês.</p>
 
-    <h2>Exemplo: R$ 1.000 iniciais e R$ 200 por mês</h2>
-    <p>Considere taxa apenas ilustrativa de 1% efetivo ao mês, depósitos ao fim do mês e nenhuma retirada. O total colocado é o valor inicial mais todos os depósitos; o rendimento é a diferença entre montante e total colocado.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Prazo</th>
-            <th>Valor inicial</th>
-            <th>Aportes (R$ 200/mês)</th>
-            <th>Total colocado</th>
-            <th>Montante aproximado</th>
-            <th>Rendimento aproximado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>6 meses</td>
-            <td>R$ 1.000,00</td>
-            <td>R$ 1.200,00</td>
-            <td>R$ 2.200,00</td>
-            <td>R$ 2.291,92</td>
-            <td>R$ 91,92</td>
-          </tr>
-          <tr>
-            <td>12 meses</td>
-            <td>R$ 1.000,00</td>
-            <td>R$ 2.400,00</td>
-            <td>R$ 3.400,00</td>
-            <td>R$ 3.663,33</td>
-            <td>R$ 263,33</td>
-          </tr>
-          <tr>
-            <td>24 meses</td>
-            <td>R$ 1.000,00</td>
-            <td>R$ 4.800,00</td>
-            <td>R$ 5.800,00</td>
-            <td>R$ 6.664,43</td>
-            <td>R$ 864,43</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="field-hint">A tabela mantém a mesma taxa hipotética para isolar o efeito do prazo. Resultados reais podem diferir por taxas variáveis, impostos, custos, inflação e condições do produto financeiro; não há promessa de rendimento.</p>
+<h3>O que muda se eu depositar no início do mês?</h3>
+<p>Cada aporte passa a render por um período adicional. A fórmula de aportes no começo do mês multiplica o valor futuro da série do fim do mês por <code>(1 + i)</code>. O exemplo e o modo atual do Juro Claro assumem depósitos ao fim de cada mês.</p>
 
-    <h2>Perguntas frequentes</h2>
-    <div class="faq-list">
-      <article class="faq-item">
-        <h3>1. Os aportes mensais contam como parte dos juros?</h3>
-        <p>Não. A calculadora separa o total colocado (<code>valor inicial + aporte × meses</code>) do rendimento estimado (<code>montante − total colocado</code>). Essa separação ajuda a não confundir dinheiro depositado com juros acumulados.</p>
-      </article>
-      <article class="faq-item">
-        <h3>2. O que muda se eu depositar no início do mês?</h3>
-        <p>Cada aporte passa a render por um período adicional. A fórmula de aportes no começo do mês multiplica o valor futuro da série do fim do mês por <code>(1 + i)</code>. O exemplo e o modo atual do Juro Claro assumem depósitos ao fim de cada mês.</p>
-      </article>
-      <article class="faq-item">
-        <h3>3. O que acontece com uma taxa de 0%?</h3>
-        <p>Não há rendimento composto. O saldo final é o valor inicial mais a soma dos aportes. A calculadora trata esse caso separadamente para evitar divisão por zero.</p>
-      </article>
-    </div>
 
-    <section class="cta-box">
-      <h2>Simular com aportes mensais</h2>
-      <p>Abre o modo Juros compostos, onde você pode editar capital, aporte, taxa e prazo. Nenhum valor é incluído na URL ou guardado após fechar ou atualizar a aba.</p>
-      <a class="btn-primary" href="/">Simular com aportes mensais</a>
-      <div class="related-links">
-        <a class="btn-secondary" href="/como-calcular-juros-compostos-com-exemplos/">Fórmula básica de juros compostos →</a>
-        <a class="btn-secondary" href="/a-vista-ou-parcelado-como-comparar/">Comparar à vista vs. parcelado →</a>
-      </div>
-    </section>
-  </main>
+<h3>O que acontece com uma taxa de 0%?</h3>
+<p>Não há rendimento composto. O saldo final é o valor inicial mais a soma dos aportes. A calculadora trata esse caso separadamente para evitar divisão por zero.</p>
 
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
-        <a href="https://recibo.191-252-92-53.sslip.io/">Recibo Claro</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="footer__inner">
-      <span>Juro Claro — Simulação matemática no navegador</span>
-      <nav class="footer__links" aria-label="Navegação">
-        <a href="/">Calculadora</a>
-        <a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a>
-        <a href="/a-vista-ou-parcelado-como-comparar/">À vista vs. parcelado</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js"></script>
+
+<section class="cta">
+<h2 id="simular-com-aportes-mensais">Simular com aportes mensais</h2>
+<p>Abre o modo Juros compostos, onde você pode editar capital, aporte, taxa e prazo. Nenhum valor é incluído na URL ou guardado após fechar ou atualizar a aba.</p>
+<div class="go"><ct-button href="/" icon-end="arrow-right" raised="">Simular com aportes mensais</ct-button></div>
+<div class="links">
+<a href="/como-calcular-juros-compostos-com-exemplos/">Fórmula básica de juros compostos</a>
+<a href="/a-vista-ou-parcelado-como-comparar/">Comparar à vista vs. parcelado</a>
+</div>
+</section>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#exemplo-r-1-000-iniciais-e-r-200-por-mes">Exemplo: R$ 1.000 iniciais e R$ 200 por mês</a></li><li><a href="#perguntas-frequentes">Perguntas frequentes</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://porcento.191-252-92-53.sslip.io/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a href="https://recibo.191-252-92-53.sslip.io/"><span class="mark" data-kit="recibo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 3v18l2.500-1.800L10 21l2-1.800L14 21l2.500-1.800L19 21V3zM9 8h6M9 12.500h6"/></svg></span>Recibo Claro</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Juro Claro — Simulação matemática no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-calcular-juros-compostos-com-exemplos/">Juros compostos</a><a href="/a-vista-ou-parcelado-como-comparar/">À vista vs. parcelado</a></nav></div></div></footer>
 </body>
 </html>

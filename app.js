@@ -26,16 +26,7 @@
     return parseInt(s, 10);
   }
 
-  function setError(inputEl, errEl, msg) {
-    if (!inputEl || !errEl) return;
-    if (msg) {
-      inputEl.setAttribute('aria-invalid', 'true');
-      errEl.textContent = msg;
-    } else {
-      inputEl.removeAttribute('aria-invalid');
-      errEl.textContent = '';
-    }
-  }
+  function setError(inputEl, errEl, msg) { Kit.error(inputEl, msg); }
 
   function formatSignedBrl(val) {
     var absStr = brl.format(Math.abs(val));
@@ -43,33 +34,21 @@
     return val < 0 ? '−' + absStr : '+' + absStr;
   }
 
-  // Tema claro/escuro apenas em memória (sem localStorage)
-  var themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var cur = document.documentElement.getAttribute('data-ct-theme') === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-ct-theme', cur === 'dark' ? 'light' : 'dark');
-    });
-  }
-
-  var tabJc = document.getElementById('tab-jc');
-  var tabAv = document.getElementById('tab-av');
+  var modo = document.getElementById('modo');
   var panelJc = document.getElementById('panel-jc');
   var panelAv = document.getElementById('panel-av');
 
-  if (!tabJc || !tabAv || !panelJc || !panelAv) return;
+  if (!modo || !panelJc || !panelAv) return;
 
   function activateTab(mode) {
     var isJc = mode !== 'av';
-    tabJc.setAttribute('aria-selected', isJc ? 'true' : 'false');
-    tabAv.setAttribute('aria-selected', isJc ? 'false' : 'true');
-    panelJc.classList.toggle('hidden', !isJc);
-    panelAv.classList.toggle('hidden', isJc);
+    if (modo.value !== (isJc ? 'jc' : 'av')) modo.value = isJc ? 'jc' : 'av';
+    panelJc.hidden = !isJc;
+    panelAv.hidden = isJc;
     if (isJc) calcJc(); else calcAv();
   }
 
-  tabJc.addEventListener('click', function () { activateTab('jc'); });
-  tabAv.addEventListener('click', function () { activateTab('av'); });
+  modo.addEventListener('change', function () { activateTab(modo.value); });
 
   // Modo A — Juros Compostos
   var jcInicial = document.getElementById('jc-inicial');
@@ -122,6 +101,7 @@
       jcColocado.textContent = '—';
       jcRendimento.textContent = '—';
       jcSummary.textContent = 'Revise os valores destacados para calcular a projeção.';
+      Kit.show(null);
       return;
     }
 
@@ -136,6 +116,7 @@
     }
     var rendimento = montante - totalColocado;
 
+    Kit.show({ mode: 'jc', C: C, A: A, i: i, n: n, total: totalColocado, montante: montante });
     jcBadge.textContent = isDemoJc() ? 'Exemplo ilustrativo — edite os valores' : 'Simulação personalizada';
     jcMontante.textContent = brl.format(montante);
     jcColocado.textContent = brl.format(totalColocado);
@@ -215,6 +196,7 @@
       avNominal.textContent = '—';
       avVp.textContent = '—';
       avSummary.textContent = 'Revise os valores destacados para comparar as opções.';
+      Kit.show(null);
       return;
     }
 
@@ -223,6 +205,7 @@
     var vp = r === 0 ? totalNominal : V * (1 - Math.pow(1 + r, -N)) / r;
     var diff = vp - P;
 
+    Kit.show({ mode: 'av', vista: P, vp: vp, nominal: totalNominal, n: N });
     avBadge.textContent = isDemoAv() ? 'Exemplo ilustrativo — edite os valores' : 'Comparação personalizada';
     avDiff.textContent = formatSignedBrl(diff);
     avNominal.textContent = brl.format(totalNominal);
